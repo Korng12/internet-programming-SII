@@ -7,8 +7,9 @@ import { Receipt } from './modules/receipts/receipt.entity';
 import { ReceiptsModule } from './modules/receipts/receipts.module';
 import { OrderModule } from './modules/orders/order.module';
 import { Order } from './modules/orders/order.entiity';
-import { LoggerMiddleware } from './common/middlewares/logger.middleware';
+import { LoggerMiddleware } from './modules/common/middlewares/logger.middleware';
 import { NotificationsModule } from './modules/notifications/notifications.module';
+import { CoreModule } from './modules/core/core.module';
 
 @Module({
   imports: [
@@ -31,6 +32,8 @@ import { NotificationsModule } from './modules/notifications/notifications.modul
               entities: [Receipt,Order],
               synchronize: true,
           }),
+
+    CoreModule,
   ],
 
   controllers: [AppController],

@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Req, UseGuards } from "@nestjs/common";
 import { ReceiptsService } from "./receipts.service";
-import { ApiKeyGuard } from "src/common/guards/api-key.gaurd";
+import { ApiKeyGuard } from "src/modules/common/guards/api-key.gaurd";
 import { CreateReceiptDto } from "./dto/create-receipt.dto";
 import { UpdateReceiptDto } from "./dto/update-receipt.dto";
 import { dot } from "node:test/reporters";
