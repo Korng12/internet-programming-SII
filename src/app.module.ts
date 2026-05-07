@@ -3,24 +3,32 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule } from '@nestjs/config';
-import { Receipt } from './modules/receipts/receipt.entity';
-import { ReceiptsModule } from './modules/receipts/receipts.module';
-import { OrderModule } from './modules/orders/order.module';
-import { Order } from './modules/orders/order.entiity';
-import { LoggerMiddleware } from './modules/common/middlewares/logger.middleware';
-import { NotificationsModule } from './modules/notifications/notifications.module';
 import { CoreModule } from './modules/core/core.module';
+import { User } from './modules/users/user.entity';
+import { UserModule } from './modules/users/user.module';
+import { AuthModule } from './modules/auth/auth.module';
+import { GraphQLModule } from '@nestjs/graphql';
+import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
+import { join } from 'path'; 
+import { GraphqlModule } from './modules/graphql/graph.module';
+import { Product } from './modules/product/product.entity';
+import { Category } from './modules/category/category.entity';
 
 @Module({
   imports: [
+    GraphQLModule.forRoot<ApolloDriverConfig>({
+      driver: ApolloDriver,
+      typePaths: ['./**/*.graphql'],
+      // autoSchemaFile: join(process.cwd(), 'src/schema.gql'),  // 🔥 important for Code First
+      playground: true,
+    }),
+    GraphqlModule,
 
     ConfigModule.forRoot({
       isGlobal:true
     }),
-    OrderModule,
-    ReceiptsModule,
-    OrderModule,
-    NotificationsModule,
+    UserModule,
+    AuthModule,
 
     TypeOrmModule.forRoot({
               type: 'postgres',
@@ -28,8 +36,8 @@ import { CoreModule } from './modules/core/core.module';
               port: 5432,
               username: 'postgres',
               password: '123321',
-              database: 'test',
-              entities: [Receipt,Order],
+              database: 'graphql',
+              entities: [User,Product,Category],
               synchronize: true,
           }),
 
@@ -39,10 +47,11 @@ import { CoreModule } from './modules/core/core.module';
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule implements NestModule {
-  configure(consumer: MiddlewareConsumer) {
-    consumer
-      .apply(LoggerMiddleware) // The middleware to apply
-      .forRoutes('receipts');     // The routes to apply it to
-  }
+export class AppModule  {
+  // configure(consumer: MiddlewareConsumer) {
+  //   consumer
+  //     .apply(LoggerMiddleware) // The middleware to apply
+  //     .forRoutes('receipts');     // The routes to apply it to
+  // }
 }
+
