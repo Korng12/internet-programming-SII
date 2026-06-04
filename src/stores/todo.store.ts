@@ -24,6 +24,7 @@ export const useTodoStore = defineStore('todo', () => {
         fetchPolicy: 'network-only', // keep it simple for students
       })
       todos.value = data.todos
+      console.log('Fetched todos', data.todos)
     } catch (e: any) {
       error.value = e.message ?? 'Failed to load todos'
     } finally {
@@ -49,7 +50,7 @@ export const useTodoStore = defineStore('todo', () => {
       mutation: TOGGLE_TODO,
       variables: { id: todo.id, done: !todo.is_done },
     })
-    await fetchTodos()
+    // await fetchTodos()
   }
 
   async function deleteTodo(id: string) {

@@ -3,13 +3,16 @@ import { createPinia } from 'pinia'
 import { DefaultApolloClient } from '@vue/apollo-composable'
 import App from './App.vue'
 import { apolloClient } from './apollo/client'
+import router from './router'
 
 const app = createApp({
   setup() {
+    // provide/inject : they key and the value
     provide(DefaultApolloClient, apolloClient)
   },
   render: () => h(App),
 })
 
 app.use(createPinia())
+app.use(router)
 app.mount('#app')
